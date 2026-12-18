@@ -10,5 +10,6 @@ dependencies = [
     "python-dotenv",
     "python-multipart",
     "pypdf",
+    "python-docx",
     "upstash-vector"
 ]

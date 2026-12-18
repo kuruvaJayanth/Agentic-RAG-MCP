@@ -59,14 +59,6 @@
                     How it works
                 </a>
 
-                <a
-                    href="https://github.com/kuruvaJayanth/Agentic-RAG-MCP"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    GitHub ↗
-                </a>
-
             </nav>
 
 
@@ -204,11 +196,11 @@
                         <div>
 
                             <h3>
-                                Research Assistant
+                                Research & Compare Assistant
                             </h3>
 
                             <p>
-                                Upload a document or select an existing one.
+                                Upload multiple PDFs or Word (.docx) files and compare projects in a single chat.
                             </p>
 
                         </div>
@@ -225,11 +217,46 @@
 
 
 
+                <!-- Language Switcher (NotebookLM-style) -->
+                <div class="language-banner">
+                    <div class="language-banner-top">
+                        <span id="languageLabel" class="language-label">
+                            Response &amp; Studio Language:
+                        </span>
+                        <select id="languageSelect" class="language-select" aria-label="Select Language">
+                            <option value="English">English</option>
+                            <option value="Hindi">हिन्दी (Hindi)</option>
+                            <option value="Bengali">বাংলা (Bengali)</option>
+                            <option value="Gujarati">ગુજરાતી (Gujarati)</option>
+                            <option value="Kannada">ಕನ್ನಡ (Kannada)</option>
+                            <option value="Malayalam">മലയാളം (Malayalam)</option>
+                            <option value="Marathi">मराठी (Marathi)</option>
+                            <option value="Punjabi">ਪੰਜਾਬੀ (Punjabi)</option>
+                            <option value="Tamil">தமிழ் (Tamil)</option>
+                            <option value="Telugu">తెలుగు (Telugu)</option>
+                        </select>
+                    </div>
+                    <div id="languagePills" class="language-pills">
+                        <button type="button" class="lang-pill active" data-lang="English">English</button>
+                        <button type="button" class="lang-pill" data-lang="Hindi">हिन्दी</button>
+                        <button type="button" class="lang-pill" data-lang="Bengali">বাংলা</button>
+                        <button type="button" class="lang-pill" data-lang="Gujarati">ગુજરાતી</button>
+                        <button type="button" class="lang-pill" data-lang="Kannada">ಕನ್ನಡ</button>
+                        <button type="button" class="lang-pill" data-lang="Malayalam">മലയാളം</button>
+                        <button type="button" class="lang-pill" data-lang="Marathi">मराठी</button>
+                        <button type="button" class="lang-pill" data-lang="Punjabi">ਪੰਜਾਬੀ</button>
+                        <button type="button" class="lang-pill" data-lang="Tamil">தமிழ்</button>
+                        <button type="button" class="lang-pill" data-lang="Telugu">తెలుగు</button>
+                    </div>
+                </div>
+
+
+
                 <!-- Upload -->
                 <div class="input-group">
 
                     <label>
-                        UPLOAD DOCUMENT
+                        UPLOAD DOCUMENTS (PDF &amp; WORD)
                     </label>
 
                     <div
@@ -240,7 +267,8 @@
                         <input
                             type="file"
                             id="pdfInput"
-                            accept=".pdf,application/pdf"
+                            accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                            multiple
                             hidden
                         >
 
@@ -251,11 +279,11 @@
                         <div class="upload-content">
 
                             <strong>
-                                Upload a PDF
+                                Upload PDFs or Word Docs
                             </strong>
 
                             <span>
-                                Drag & drop your document here or
+                                Drag &amp; drop multiple .pdf or .docx files here or
                                 <button
                                     type="button"
                                     id="chooseFileButton"
@@ -272,32 +300,29 @@
 
                     <div
                         id="selectedFile"
-                        class="selected-file hidden"
+                        class="selected-files-panel hidden"
                     >
 
-                        <div class="selected-file-icon">
-                            PDF
-                        </div>
+                        <div class="selected-files-header">
 
-                        <div class="selected-file-info">
-
-                            <strong id="selectedFileName">
-                                document.pdf
-                            </strong>
-
-                            <span id="selectedFileSize">
-                                0 KB
+                            <span id="selectedFilesSummary">
+                                0 files selected
                             </span>
 
+                            <button
+                                type="button"
+                                id="uploadButton"
+                                class="upload-button"
+                            >
+                                Upload &amp; Index All
+                            </button>
+
                         </div>
 
-                        <button
-                            type="button"
-                            id="uploadButton"
-                            class="upload-button"
-                        >
-                            Upload & Index
-                        </button>
+                        <div
+                            id="selectedFilesList"
+                            class="selected-files-list"
+                        ></div>
 
                     </div>
 
@@ -310,38 +335,48 @@
 
 
                     <p class="input-hint">
-                        Upload a PDF to extract, index and search its contents.
+                        Upload multiple PDFs or .docx Word documents to extract, index and compare them together.
                     </p>
 
                 </div>
 
 
 
-                <!-- Document -->
+                <!-- Documents Multi-Selector -->
                 <div class="input-group">
 
-                    <label for="document">
-                        DOCUMENT
-                    </label>
+                    <div class="label-row">
 
-                    <div class="select-wrapper">
+                        <label>
+                            DOCUMENTS IN THIS CHAT
+                        </label>
 
-                        <select id="document">
-
-                            <option value="">
-                                Select a research document
-                            </option>
-
-                        </select>
-
-                        <span class="select-arrow">
-                            ↓
-                        </span>
+                        <div class="doc-toolbar">
+                            <span id="selectedDocsSummary" class="character-count">
+                                0 documents
+                            </span>
+                            <button
+                                type="button"
+                                id="selectAllDocsButton"
+                                class="mini-action-btn"
+                            >
+                                Select All
+                            </button>
+                        </div>
 
                     </div>
 
+                    <div
+                        id="documentChips"
+                        class="doc-chips"
+                    >
+                        <div class="doc-chips-empty">
+                            No documents uploaded yet. Upload PDFs or Word docs above.
+                        </div>
+                    </div>
+
                     <p class="input-hint">
-                        Choose the document you want to research.
+                        Select multiple documents (or keep all selected) to compare what each project did in a single chat.
                     </p>
 
                 </div>
@@ -358,7 +393,7 @@
                         </label>
 
                         <span class="character-count">
-                            0 / 500
+                            0 / 1500
                         </span>
 
                     </div>
@@ -368,16 +403,110 @@
 
                         <textarea
                             id="question"
-                            maxlength="500"
-                            rows="5"
-                            placeholder="Ask something about this document..."
+                            maxlength="1500"
+                            rows="4"
+                            placeholder="Ask a question or compare all uploaded projects (e.g., Compare what each project did, their tech stacks, and results)..."
                         ></textarea>
 
                     </div>
 
+                    <div class="multimodal-bar">
+                        <div class="multimodal-buttons">
+                            <button
+                                type="button"
+                                id="voiceRecordButton"
+                                class="media-btn"
+                                title="Record a voice message question"
+                            >
+                                <span id="voiceRecordIcon">🎙️</span>
+                                <span id="voiceRecordLabel">Voice Message</span>
+                            </button>
+
+                            <input
+                                type="file"
+                                id="photoInput"
+                                accept="image/png,image/jpeg,image/webp,image/gif"
+                                hidden
+                            >
+                            <button
+                                type="button"
+                                id="photoUploadButton"
+                                class="media-btn"
+                                title="Upload a photo or screenshot to ask about"
+                            >
+                                <span>📷</span>
+                                <span>Upload Photo</span>
+                            </button>
+                        </div>
+
+                        <div
+                            id="mediaStatus"
+                            class="media-status hidden"
+                        ></div>
+                    </div>
+
+                    <div
+                        id="voiceAttachment"
+                        class="media-attachment hidden"
+                    >
+                        <span class="media-badge voice">VOICE</span>
+                        <audio id="voicePreviewPlayer" controls></audio>
+                        <span id="voiceDurationLabel" class="media-meta">0:00</span>
+                        <button
+                            type="button"
+                            id="removeVoiceButton"
+                            class="remove-file-btn"
+                            title="Remove voice message"
+                        >×</button>
+                    </div>
+
+                    <div
+                        id="photoAttachment"
+                        class="media-attachment hidden"
+                    >
+                        <img
+                            id="photoPreviewThumb"
+                            class="photo-preview-thumb"
+                            alt="Uploaded photo preview"
+                        >
+                        <div class="selected-file-info">
+                            <strong id="photoFileName">photo.png</strong>
+                            <span id="photoFileSize">0 KB</span>
+                        </div>
+                        <button
+                            type="button"
+                            id="removePhotoButton"
+                            class="remove-file-btn"
+                            title="Remove photo"
+                        >×</button>
+                    </div>
+
+                    <div class="quick-prompts">
+                        <button
+                            type="button"
+                            class="quick-prompt-btn"
+                            data-prompt="Compare all selected documents: summarize what each project built, their objective, methodology, tech stack, key results, and limitations in a side-by-side comparison table."
+                        >
+                            Compare all projects
+                        </button>
+                        <button
+                            type="button"
+                            class="quick-prompt-btn"
+                            data-prompt="Compare the methodologies, architectures, and technologies used across each document."
+                        >
+                            Compare tech stacks
+                        </button>
+                        <button
+                            type="button"
+                            class="quick-prompt-btn"
+                            data-prompt="What are the main similarities, differences, and limitations across all uploaded documents?"
+                        >
+                            Similarities &amp; differences
+                        </button>
+                    </div>
+
                     <p class="input-hint">
-                        Ask about methodology, objectives, findings,
-                        datasets, limitations or other details.
+                        Type a question, record a voice message, or upload/paste (Ctrl+V) a photo — Ctrl+Enter to send.
                     </p>
 
                 </div>
@@ -387,30 +516,116 @@
                 <!-- Action -->
                 <div class="workspace-action">
 
-                    <button
-                        id="askButton"
-                        class="ask-button"
-                    >
+                    <div class="studio-quick-actions">
+                        <button
+                            type="button"
+                            id="mindMapButton"
+                            class="studio-pill-btn mindmap-btn"
+                        >
+                            <span class="studio-pill-icon" aria-hidden="true">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="5" cy="12" r="2.5"></circle>
+                                    <circle cx="19" cy="6" r="2.5"></circle>
+                                    <circle cx="19" cy="12" r="2.5"></circle>
+                                    <circle cx="19" cy="18" r="2.5"></circle>
+                                    <path d="M7.5 12h9"></path>
+                                    <path d="M12 12V7.5c0-1 .5-1.5 1.5-1.5h3"></path>
+                                    <path d="M12 12v4.5c0 1 .5 1.5 1.5 1.5h3"></path>
+                                </svg>
+                            </span>
+                            <span id="mindMapBtnText">Mind Map</span>
+                        </button>
 
-                        <span class="ask-icon">
-                            ✦
-                        </span>
+                        <button
+                            type="button"
+                            id="flashcardsButton"
+                            class="studio-pill-btn flashcards-btn"
+                        >
+                            <span class="studio-pill-icon" aria-hidden="true">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="7" width="14" height="12" rx="2"></rect>
+                                    <path d="M7 7V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-2"></path>
+                                    <path d="M7 12h6"></path>
+                                    <path d="M7 15h4"></path>
+                                </svg>
+                            </span>
+                            <span id="flashcardsBtnText">Flashcards</span>
+                        </button>
+                    </div>
 
-                        <span>
-                            Ask AI
-                        </span>
+                    <div class="primary-actions-group">
+                        <button
+                            type="button"
+                            id="compareButton"
+                            class="compare-button"
+                        >
+                            <span>⊞</span>
+                            <span id="compareBtnText">Compare All Projects</span>
+                        </button>
 
-                        <span class="ask-arrow">
-                            →
-                        </span>
+                        <button
+                            type="button"
+                            id="askButton"
+                            class="ask-button"
+                        >
 
-                    </button>
+                            <span class="ask-icon">
+                                ✦
+                            </span>
+
+                            <span id="askBtnText">
+                                Ask AI
+                            </span>
+
+                            <span class="ask-arrow">
+                                →
+                            </span>
+
+                        </button>
+                    </div>
 
                 </div>
 
 
             </div>
 
+        </section>
+
+
+
+        <!-- Studio Output (Flashcards & Mind Map) -->
+        <section
+            id="studioSection"
+            class="studio-section hidden"
+        >
+            <div class="studio-card">
+                <div class="card-header">
+                    <div class="card-heading">
+                        <div id="studioCardIcon" class="card-icon answer-icon">
+                            ✦
+                        </div>
+                        <div>
+                            <span id="studioCardLabel" class="card-label">
+                                RESEARCH STUDIO
+                            </span>
+                            <h3 id="studioCardTitle">
+                                Flashcards &amp; Mind Map
+                            </h3>
+                        </div>
+                    </div>
+                    <div class="card-header-actions">
+                        <span id="studioStatus" class="result-badge">Ready</span>
+                        <button
+                            type="button"
+                            id="closeStudioButton"
+                            class="mini-action-btn"
+                        >
+                            Close
+                        </button>
+                    </div>
+                </div>
+                <div id="studioContent" class="studio-content"></div>
+            </div>
         </section>
 
 
@@ -438,11 +653,11 @@
                             <div>
 
                                 <span class="card-label">
-                                    AI RESPONSE
+                                    SINGLE CHAT &amp; COMPARISON
                                 </span>
 
                                 <h3>
-                                    Grounded answer
+                                    Research conversation
                                 </h3>
 
                             </div>
@@ -450,12 +665,21 @@
                         </div>
 
 
-                        <span
-                            id="answerStatus"
-                            class="result-badge"
-                        >
-                            Waiting
-                        </span>
+                        <div class="card-header-actions">
+                            <button
+                                type="button"
+                                id="clearChatButton"
+                                class="mini-action-btn hidden"
+                            >
+                                Clear Chat
+                            </button>
+                            <span
+                                id="answerStatus"
+                                class="result-badge"
+                            >
+                                Waiting
+                            </span>
+                        </div>
 
                     </div>
 
@@ -590,8 +814,8 @@
                     </h3>
 
                     <p>
-                        Your PDF is extracted, chunked and
-                        converted into searchable knowledge.
+                        Your PDFs &amp; Word docs are extracted,
+                        chunked and converted into searchable knowledge.
                     </p>
 
                 </div>
